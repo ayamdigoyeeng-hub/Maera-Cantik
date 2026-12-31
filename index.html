@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, My Love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%, #fff9f5, transparent 65%),
+    linear-gradient(145deg, #fff5f3, #f9e9e9, #fffaf5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  color: #86545e;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 45px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #b98b91;
+  margin-bottom: 15px;
+  animation: fadeIn 2s ease both;
+}
+
+/* BOUQUET */
+
+.bouquet {
+  width: 340px;
+  height: 340px;
+  max-width: 95vw;
+  position: relative;
+  margin-bottom: 5px;
+}
+
+.stems {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  z-index: 0;
+}
+
+.stem {
+  fill: none;
+  stroke: #829779;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.leaf {
+  fill: #92a98a;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leafWave 4s ease-in-out infinite alternate;
+}
+
+.flower {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  z-index: 2;
+  transform: translate(-50%, -50%) scale(0);
+  animation: bloom 2s cubic-bezier(.2,.8,.3,1.2) forwards;
+  animation-delay: var(--delay);
+}
+
+.flower.peony {
+  width: 105px;
+  height: 105px;
+}
+
+.flower.rose {
+  width: 82px;
+  height: 82px;
+}
+
+.petals {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  animation: gentle 6s ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+.petal {
+  position: absolute;
+  width: 32%;
+  height: 45%;
+  left: 34%;
+  top: 5%;
+  border-radius: 50% 50% 42% 42%;
+  transform-origin: 50% 100%;
+  background: var(--color);
+  box-shadow: inset -3px -4px 7px rgba(120,65,75,.10),
+              inset 3px 3px 7px rgba(255,255,255,.7);
+}
+
+.peony .petal {
+  width: 37%;
+  height: 48%;
+  left: 31.5%;
+  top: 2%;
+  border-radius: 55% 55% 40% 40%;
+}
+
+.peony .petal.inner {
+  width: 27%;
+  height: 35%;
+  left: 36.5%;
+  top: 15%;
+  background: var(--inner);
+}
+
+.rose .petal {
+  width: 34%;
+  height: 42%;
+  left: 33%;
+  top: 9%;
+  border-radius: 50% 50% 45% 45%;
+}
+
+.center {
+  position: absolute;
+  width: 19%;
+  height: 19%;
+  left: 40.5%;
+  top: 40.5%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d99a79, #e8b68e 65%, #f6d4ac);
+  box-shadow: 0 0 8px #fff0d5;
+}
+
+.rose .center {
+  background: radial-gradient(circle, #b75e73, #e8a1ae);
+}
+
+.flower.peony .center {
+  width: 15%;
+  height: 15%;
+  left: 42.5%;
+  top: 42.5%;
+}
+
+@keyframes bloom {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(-35deg);
+  }
+  65% {
+    transform: translate(-50%, -50%) scale(1.12) rotate(5deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+  }
+}
+
+@keyframes gentle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes leafWave {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(7deg); }
+}
+
+/* BOUQUET WRAP */
+
+.wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 155px;
+  height: 115px;
+  z-index: 3;
+  background: linear-gradient(110deg, #f3d5d5, #fff0e9, #eac6ca);
+  clip-path: polygon(12% 0, 88% 0, 66% 100%, 34% 100%);
+  opacity: 0;
+  animation: fadeIn 1.5s ease 2.8s forwards;
+}
+
+.ribbon {
+  position: absolute;
+  bottom: 45px;
+  left: 50%;
+  width: 75px;
+  height: 30px;
+  transform: translateX(-50%);
+  z-index: 4;
+  opacity: 0;
+  animation: fadeIn 1.5s ease 3s forwards;
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: "";
+  position: absolute;
+  width: 33px;
+  height: 24px;
+  border: 3px solid #d49da6;
+  border-radius: 70% 10% 70% 10%;
+}
+
+.ribbon::before {
+  left: 0;
+  transform: rotate(20deg);
+}
+
+.ribbon::after {
+  right: 0;
+  transform: scaleX(-1) rotate(20deg);
+}
+
+/* TEXT */
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(37px, 9vw, 65px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 1px;
+  color: #a65f70;
+  text-shadow: 0 3px 20px rgba(194,130,144,.2);
+  margin-top: 20px;
+  opacity: 0;
+  animation: fadeIn 2s ease 3.5s forwards;
+}
+
+.love {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(35px, 8vw, 49px);
+  color: #c47e8d;
+  margin-top: 7px;
+  opacity: 0;
+  animation: fadeIn 2s ease 4s forwards;
+}
+
+.footer {
+  margin-top: 24px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b99898;
+  opacity: 0;
+  animation: fadeIn 2s ease 4.5s forwards;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* FLOATING SPARKLES */
+
+.sparkle {
+  position: fixed;
+  color: #d8a8ac;
+  pointer-events: none;
+  animation: float 5s ease-in-out infinite;
+  opacity: .7;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); opacity: .3; }
+  50% { transform: translateY(-20px) rotate(25deg); opacity: .9; }
+}
+
+@media(max-width: 400px) {
+  .bouquet {
+    transform: scale(.88);
+    margin-top: -15px;
+    margin-bottom: -15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <p class="subtitle">A little something for you</p>
+
+  <div class="bouquet">
+
+    <svg class="stems" viewBox="0 0 340 340">
+      <path class="stem" d="M170 300 Q155 200 70 90"/>
+      <path class="stem" d="M170 300 Q175 190 170 55"/>
+      <path class="stem" d="M170 300 Q190 190 265 85"/>
+      <path class="stem" d="M170 300 Q130 205 115 135"/>
+      <path class="stem" d="M170 300 Q210 190 220 135"/>
+      <path class="stem" d="M170 300 Q145 230 45 185"/>
+      <path class="stem" d="M170 300 Q205 230 295 180"/>
+
+      <path class="leaf" d="M120 205 Q75 155 55 195 Q88 222 120 205"/>
+      <path class="leaf" d="M204 215 Q250 158 275 190 Q249 224 204 215"/>
+      <path class="leaf" d="M135 245 Q90 210 75 244 Q105 268 135 245"/>
+      <path class="leaf" d="M210 255 Q255 218 275 250 Q240 278 210 255"/>
+      <path class="leaf" d="M170 175 Q125 145 119 177 Q143 195 170 175"/>
+      <path class="leaf" d="M185 180 Q220 140 238 169 Q215 193 185 180"/>
+    </svg>
+
+    <div class="wrap"></div>
+    <div class="ribbon"></div>
+
+    <div id="flowers"></div>
+
+  </div>
+
+  <h1>HAPPY NEW YEAR</h1>
+  <p class="love">I love you</p>
+
+  <p class="footer">ANOTHER YEAR, ANOTHER CHAPTER WITH YOU</p>
+
+</div>
+
+<script>
+const flowers = [
+  {type:"peony", x:50, y:25, color:"#f5b8c7", inner:"#ffe0e6", delay:"0.3s"},
+  {type:"peony", x:24, y:39, color:"#fff5ef", inner:"#ffe7dd", delay:"0.8s"},
+  {type:"rose", x:76, y:38, color:"#e99bad", inner:"#f8cbd2", delay:"1.2s"},
+  {type:"rose", x:39, y:57, color:"#ed9eaf", inner:"#f8cbd2", delay:"1.6s"},
+  {type:"peony", x:65, y:59, color:"#fff9f1", inner:"#f8e5d7", delay:"2s"},
+  {type:"rose", x:13, y:58, color:"#f5c5ce", inner:"#ffe2e8", delay:"2.3s"},
+  {type:"rose", x:88, y:57, color:"#fff3ed", inner:"#fbe1d8", delay:"2.6s"}
+];
+
+const holder = document.getElementById("flowers");
+
+flowers.forEach((f) => {
+  const flower = document.createElement("div");
+  flower.className = `flower ${f.type}`;
+  flower.style.left = f.x + "%";
+  flower.style.top = f.y + "%";
+  flower.style.setProperty("--delay", f.delay);
+  flower.style.setProperty("--color", f.color);
+  flower.style.setProperty("--inner", f.inner);
+
+  const petals = document.createElement("div");
+  petals.className = "petals";
+
+  const count = f.type === "peony" ? 12 : 10;
+
+  for(let i = 0; i < count; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.transform = `rotate(${i * (360/count)}deg)`;
+    petals.appendChild(petal);
+  }
+
+  if(f.type === "peony") {
+    for(let i = 0; i < 9; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal inner";
+      petal.style.transform = `rotate(${i * 40}deg)`;
+      petals.appendChild(petal);
+    }
+  }
+
+  const center = document.createElement("span");
+  center.className = "center";
+
+  petals.appendChild(center);
+  flower.appendChild(petals);
+  holder.appendChild(flower);
+});
+
+// Floating sparkles
+for(let i = 0; i < 22; i++) {
+  const star = document.createElement("span");
+  star.className = "sparkle";
+  star.innerHTML = "✧";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.fontSize = (10 + Math.random() * 13) + "px";
+  star.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
